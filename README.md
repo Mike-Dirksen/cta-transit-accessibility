@@ -67,3 +67,7 @@ The reliability counts were read from the Peak Period page of McFadden's public 
 Dirksen, M. (2026). *Spatial Accessibility and Transit Efficiency: An Analysis of the CTA Blue Line in Chicago.* University of Chicago, SSI: Spatial Analysis III.
 
 Dirksen, M. (2026). *Beyond the Blue Line: Network Accessibility, Service Reliability, and Screening Rail Extensions in Chicago.* Follow-up paper.
+
+## License
+
+Code: MIT (see `LICENSE`). Data in `data/` keeps the terms of its original sources listed above.
