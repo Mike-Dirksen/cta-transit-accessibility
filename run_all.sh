@@ -12,6 +12,9 @@ fi
 $PY src/final_eval.py             # score all candidate extensions -> results/
 $PY src/robustness.py             # sensitivity checks -> results/robustness.csv
 $PY src/followup_figures.py       # follow-up paper figures + revised-post map -> outputs/
+$PY src/post2_metrics.py          # job-access curves, restored-service comparison -> results/
+$PY src/post2_figures.py          # follow-up post figures (light/dark SVG) -> outputs/post2_figures/
+$PY src/post2_interactive.py      # headway calculator, extension table, search step-through -> outputs/
 if command -v Rscript >/dev/null; then
   Rscript src/paper_figures.R     # original paper's figures (tmap/corrplot/ggplot) + results/vif_need.csv
 fi

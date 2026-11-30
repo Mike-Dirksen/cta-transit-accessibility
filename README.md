@@ -2,8 +2,8 @@
 
 Code and data behind two related studies of transit accessibility in Chicago:
 
-1. **Spatial Accessibility and Transit Efficiency: An Analysis of the CTA Blue Line in Chicago** (Dirksen, 2026; revised November 2026). Distance-decay access to Blue Line stations, a transit-need index, and a need-weighted access gap for Chicago's 77 community areas. Write-up: [*How to Overthink a Train Ride*](https://mike-dirksen.github.io/research/blue-line-accessibility/).
-2. **Beyond the Blue Line: Network Accessibility, Service Reliability, and Screening Rail Extensions in Chicago** (Dirksen, 2026, follow-up). Peak-hour job accessibility on the whole network (every CTA bus and rail route plus Metra), rail waits adjusted for the share of scheduled trains that actually run, and a screening of candidate rail extensions.
+1. **Spatial Accessibility and Transit Efficiency: An Analysis of the CTA Blue Line in Chicago** (Dirksen, 2026; revised November 2026). Distance-decay access to Blue Line stations, a transit-need index, and a need-weighted access gap for Chicago's 77 community areas. Write-up: [*How to Overthink a Train Ride*](https://mike-dirksen.github.io/research/blue-line-accessibility/). [Paper PDF](https://github.com/Mike-Dirksen/Mike-Dirksen.github.io/releases/download/blue-line-paper/Dirksen-2026-CTA-Blue-Line.pdf).
+2. **Beyond the Blue Line: Network Accessibility, Service Reliability, and Screening Rail Extensions in Chicago** (Dirksen, 2026, follow-up). Peak-hour job accessibility on the whole network (every CTA bus and rail route plus Metra), rail waits adjusted for the share of scheduled trains that actually run, and a screening of candidate rail extensions. Write-up: [*The Trains That Don't Come*](https://mike-dirksen.github.io/research/trains-that-dont-come/). [Paper PDF](https://github.com/Mike-Dirksen/Mike-Dirksen.github.io/releases/download/network-paper/Dirksen-2026-Beyond-the-Blue-Line.pdf).
 
 ## Quick start
 
@@ -27,6 +27,7 @@ R (with `sf`, `tidyverse`, `tmap`, `corrplot`, `dodgr`, `osmdata`) is only neede
 | 6 | `src/final_eval.py` | Scores for every candidate extension: `results/final_scenarios*.csv` |
 | 7 | `src/robustness.py` | Sensitivity checks: `results/robustness.csv`, `results/network_area_metrics.csv` |
 | 8 | `src/followup_figures.py` | Follow-up paper figures and the revised post's extension map |
+| 8b | `src/post2_metrics.py`, `post2_figures.py`, `post2_interactive.py` | Follow-up post: job-access curves, restored-service comparison, site figures, interactive widgets |
 | 9 | `src/paper_figures.R` | Revised original-paper figures and `results/vif_need.csv` |
 | — | `src/walksheds.R` | Half-mile network walksheds (OpenStreetMap; ~4 min download) → `data/derived/walksheds.geojson` |
 
