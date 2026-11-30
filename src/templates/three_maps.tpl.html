@@ -1,0 +1,56 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Access, need, gap — linked maps</title>
+<style>
+:root{--bg:#f4efe6;--ink:#1f1a16;--muted:#6f665c;--line:#ded5c6;--accent:#800000;--blue:#1f5f99;--edge:#f4efe6;
+--a0:#e8ebee;--a1:#bccbd9;--a2:#89a7c4;--a3:#5280aa;--a4:#22507f;--n0:#f1e7d6;--n1:#e5c896;--n2:#d3a35c;--n3:#b07a30;--n4:#7a5118;--g0:#f1e2dc;--g1:#dfb4a8;--g2:#c47e70;--g3:#9e4138;--g4:#6b1010}
+[data-theme=dark]{--bg:#141211;--ink:#f2ede8;--muted:#8d857d;--line:#2a2724;--accent:#d05a42;--blue:#6aa6dc;--edge:#141211;
+--a0:#22262b;--a1:#263c52;--a2:#30608a;--a3:#4f8cc0;--a4:#94c2e8;--n0:#28211a;--n1:#4d3a20;--n2:#7f5c29;--n3:#b58838;--n4:#e6bd6c;--g0:#2a1d1b;--g1:#522824;--g2:#843730;--g3:#bd4f3f;--g4:#ee927b}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.lm{max-width:60rem;margin:1.5rem auto;padding:0 1rem}
+.lm-panels{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.lm-panel h3{font-size:.95rem;margin:0 0 .25rem;font-weight:600;text-align:center}
+.lm svg{width:100%;height:auto;display:block}
+.lm path.ca{stroke:var(--edge);stroke-width:.5;cursor:pointer;outline:none}
+.lm path.ca.on{stroke:var(--ink);stroke-width:1.6}
+.lm path.bl{fill:none;stroke:var(--blue);stroke-width:1.6;pointer-events:none}
+.lm-read{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:baseline;margin:.75rem 0 .25rem;min-height:2.2rem;border-top:1px solid var(--line);padding-top:.6rem}
+.lm-read b{font-size:1.05rem}.lm-read span{color:var(--muted)}.lm-read strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.lm select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.3rem;padding:.2rem .4rem}
+.lm-key{display:flex;gap:2px;margin-top:.3rem}.lm-key i{flex:1;height:.45rem}
+.lm-note{color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.lm-panels{grid-template-columns:1fr 1fr 1fr;gap:.35rem}.lm-panel h3{font-size:.8rem}}
+.tt{position:fixed;top:1rem;right:1rem}
+</style></head><body>
+<button class="tt" onclick="var d=document.documentElement;d.dataset.theme=d.dataset.theme=='dark'?'light':'dark'">Toggle theme (preview only)</button>
+<figure class="lm" id="linked-maps">
+ <div class="lm-panels"></div>
+ <div class="lm-read" aria-live="polite"><span>Hover or tap a community area, or pick one:</span></div>
+ <label class="lm-note">Community area <select><option value="">—</option></select></label>
+</figure>
+<script>
+(function(){
+const D=__DATA__, root=document.getElementById('linked-maps');
+const P=[['A','Raw access','a'],['N','Transit need','n'],['G','Access gap','g']];
+const NS='http://www.w3.org/2000/svg', panels=root.querySelector('.lm-panels'), read=root.querySelector('.lm-read'), sel=root.querySelector('select');
+const groups=D.areas.map(()=>[]);
+P.forEach(([k,title,v],pi)=>{
+  const div=document.createElement('div'); div.className='lm-panel'; div.innerHTML='<h3>'+title+'</h3>';
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 '+D.w+' '+D.h); svg.setAttribute('role','img'); svg.setAttribute('aria-label',title+' by Chicago community area');
+  D.areas.forEach((a,i)=>{const p=document.createElementNS(NS,'path'); p.setAttribute('d',a.d); p.setAttribute('class','ca'); p.style.fill='var(--'+v+a.c[pi]+')';
+    p.setAttribute('tabindex',pi==0?'0':'-1'); p.setAttribute('aria-label',a.n);
+    p.addEventListener('mouseenter',()=>show(i)); p.addEventListener('focus',()=>show(i)); p.addEventListener('click',()=>show(i));
+    groups[i].push(p); svg.appendChild(p)});
+  const bl=document.createElementNS(NS,'path'); bl.setAttribute('d',D.blue); bl.setAttribute('class','bl'); svg.appendChild(bl);
+  div.appendChild(svg);
+  const key=document.createElement('div'); key.className='lm-key'; key.innerHTML=[0,1,2,3,4].map(c=>'<i style="background:var(--'+v+c+')"></i>').join('');
+  div.appendChild(key); const kl=document.createElement('div'); kl.className='lm-note'; kl.style.display='flex'; kl.style.justifyContent='space-between'; kl.innerHTML='<span>low</span><span>high</span>'; div.appendChild(kl);
+  panels.appendChild(div)});
+[...D.areas.keys()].sort((a,b)=>D.areas[a].n.localeCompare(D.areas[b].n)).forEach(i=>{const o=document.createElement('option'); o.value=i; o.textContent=D.areas[i].n; sel.appendChild(o)});
+sel.addEventListener('change',()=>{if(sel.value!=='')show(+sel.value)});
+let cur=-1;
+function show(i){ if(cur>=0) groups[cur].forEach(p=>p.classList.remove('on')); cur=i; groups[i].forEach(p=>{p.classList.add('on'); p.parentNode.appendChild(p)});
+  groups[i].forEach(p=>{const s=p.parentNode; s.appendChild(s.querySelector('.bl'))});
+  const a=D.areas[i]; sel.value=i;
+  read.innerHTML='<b>'+a.n+'</b><span>Access <strong>'+a.A.toFixed(2)+'</strong></span><span>Need <strong>'+a.N.toFixed(2)+'</strong></span><span>Gap <strong>'+a.G.toFixed(2)+'</strong></span><span>Gap rank <strong>'+a.r+'</strong> of 77</span>'}
+})();
+</script></body></html>

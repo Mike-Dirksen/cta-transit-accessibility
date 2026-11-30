@@ -1,0 +1,78 @@
+rank,community,A,N,G
+1,Riverdale,0.0,1.0,1.0
+2,Englewood,0.007,0.889,0.71
+3,Fuller Park,0.039,0.899,0.708
+4,Washington Park,0.013,0.806,0.549
+5,South Shore,0.002,0.764,0.488
+6,Greater Grand Crossing,0.004,0.739,0.452
+7,West Englewood,0.008,0.733,0.442
+8,Woodlawn,0.005,0.695,0.395
+9,North Lawndale,0.33,0.773,0.337
+10,Armour Square,0.203,0.713,0.335
+11,South Chicago,0.0,0.637,0.333
+12,West Garfield Park,0.439,0.82,0.325
+13,Chatham,0.001,0.622,0.318
+14,Oakland,0.059,0.638,0.314
+15,Grand Boulevard,0.041,0.625,0.308
+16,Auburn Gresham,0.001,0.61,0.306
+17,Burnside,0.0,0.587,0.286
+18,Douglas,0.122,0.6,0.262
+19,Chicago Lawn,0.006,0.554,0.258
+20,South Deering,0.0,0.547,0.254
+21,Austin,0.251,0.642,0.253
+22,Roseland,0.0,0.545,0.252
+23,Rogers Park,0.019,0.55,0.251
+24,New City,0.043,0.531,0.232
+25,East Garfield Park,0.559,0.753,0.209
+26,Pullman,0.0,0.475,0.204
+27,Uptown,0.086,0.491,0.195
+28,Edgewater,0.045,0.476,0.195
+29,Avalon Park,0.001,0.457,0.193
+30,Kenwood,0.025,0.464,0.192
+31,South Lawndale,0.142,0.505,0.192
+32,Calumet Heights,0.0,0.451,0.19
+33,Brighton Park,0.065,0.467,0.186
+34,Gage Park,0.02,0.45,0.185
+35,Washington Heights,0.0,0.441,0.184
+36,West Pullman,0.0,0.421,0.173
+37,Lower West Side,0.289,0.513,0.163
+38,McKinley Park,0.13,0.433,0.156
+39,Humboldt Park,0.368,0.534,0.154
+40,Hyde Park,0.011,0.378,0.151
+41,Archer Heights,0.038,0.363,0.14
+42,Belmont Cragin,0.175,0.385,0.128
+43,East Side,0.0,0.316,0.126
+44,West Lawn,0.005,0.306,0.122
+45,West Elsdon,0.018,0.307,0.12
+46,Hermosa,0.348,0.43,0.116
+47,Ashburn,0.002,0.282,0.114
+48,Hegewisch,0.0,0.272,0.11
+49,Montclare,0.097,0.298,0.108
+50,Bridgeport,0.176,0.324,0.106
+51,West Ridge,0.045,0.271,0.105
+52,Lake View,0.18,0.318,0.104
+53,Albany Park,0.295,0.362,0.102
+54,Morgan Park,0.0,0.234,0.098
+55,Clearing,0.006,0.192,0.086
+56,North Park,0.148,0.238,0.085
+57,Lincoln Square,0.122,0.207,0.08
+58,Garfield Ridge,0.024,0.168,0.079
+59,Portage Park,0.255,0.227,0.072
+60,O'Hare,0.149,0.151,0.065
+61,Beverly,0.0,0.086,0.063
+62,Avondale,0.572,0.366,0.063
+63,Lincoln Park,0.374,0.238,0.062
+64,Dunning,0.107,0.107,0.06
+65,Jefferson Park,0.188,0.125,0.057
+66,Mount Greenwood,0.0,0.03,0.053
+67,Irving Park,0.469,0.239,0.053
+68,Near South Side,0.378,0.181,0.052
+69,Forest Glen,0.136,0.026,0.045
+70,Logan Square,0.616,0.292,0.045
+71,North Center,0.31,0.091,0.044
+72,Edison Park,0.106,0.0,0.043
+73,Norwood Park,0.207,0.033,0.042
+74,West Town,0.7,0.19,0.026
+75,Near North Side,0.683,0.163,0.025
+76,Near West Side,0.842,0.239,0.016
+77,Loop,1.0,0.177,0.0

@@ -1,0 +1,43 @@
+{
+ "reduction_highneed_pct": 3.8,
+ "reduction_pct": 3.9,
+ "miles_total": 20.5,
+ "miles_in_city": 4.9,
+ "new_stations": 14,
+ "per_mile_pct": 0.19,
+ "walkshed_mean_sqmi": 0.39,
+ "walkshed_share_of_circle_pct": 49.6,
+ "walkshed_min": [
+  "O'Hare Airport",
+  0.099
+ ],
+ "walkshed_max": [
+  "Western/Milwaukee",
+  0.496
+ ],
+ "walk_vs_rides": {
+  "n": 33,
+  "r2": 0.041,
+  "p": 0.259
+ },
+ "breaks": {
+  "A": [
+   0.065,
+   0.207,
+   0.469,
+   0.7
+  ],
+  "N": [
+   0.168,
+   0.324,
+   0.513,
+   0.695
+  ],
+  "G": [
+   0.122,
+   0.232,
+   0.337,
+   0.549
+  ]
+ }
+}

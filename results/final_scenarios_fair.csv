@@ -1,0 +1,8 @@
+scenario,miles,gap_hn,per_mi,gap_city
+Full ring (crosstown + Pulaski loop),36.6,3.18,0.087,2.73
+West Side-South Side crosstown (search best),18.1,1.83,0.101,1.21
+Loop: 63rd + Pulaski to Lawrence,18.5,1.37,0.074,1.54
+Loop: 63rd + Cicero to Jefferson Park,18.6,1.18,0.064,1.21
+South Lakefront only (no West Side leg),14.0,0.84,0.06,0.53
+Red Line Extension,4.7,0.41,0.086,0.27
+Silver Line (Gearhart),19.6,0.12,0.006,0.14

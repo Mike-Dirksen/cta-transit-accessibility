@@ -1,0 +1,23 @@
+{
+ "source": "Brandon McFadden CTA Rail Reliability Tracker, Peak Period page (7-9 AM), weeks of Oct 26 - Nov 23 2026; Thanksgiving dropped. Credit: Brandon McFadden/Commuters Take Action",
+ "am_delivered_share": {
+  "Blue": 0.615,
+  "Brown": 0.565,
+  "Green": 0.829,
+  "Orange": 0.758,
+  "Pink": 0.871,
+  "Purple": 0.89,
+  "Red": 0.88,
+  "Yellow": 0.818
+ },
+ "factor_capped": {
+  "Blue": 0.615,
+  "Brown": 0.565,
+  "Green": 0.829,
+  "Orange": 0.758,
+  "Pink": 0.871,
+  "Purple": 0.89,
+  "Red": 0.88,
+  "Yellow": 0.818
+ }
+}
