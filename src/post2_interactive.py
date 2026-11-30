@@ -56,7 +56,7 @@ fair = pd.read_csv(RESULTS / "final_scenarios_fair.csv")
 nm = {"Full ring (crosstown + Pulaski loop)": "Crosstown + Pulaski loop", "West Side-South Side crosstown (search best)": "West Side–South Side crosstown",
       "Loop: 63rd + Pulaski to Lawrence": "63rd–Pulaski loop", "Loop: 63rd + Cicero to Jefferson Park": "63rd–Cicero loop",
       "South Lakefront only (no West Side leg)": "Lakefront only (no West Side leg)", "Red Line Extension": "Red Line Extension", "Silver Line (Gearhart)": "Silver Line (approx.)"}
-rows = [dict(n=nm[r.scenario], mi=float(r.miles), g=float(r.gap_hn), pm=float(r.per_mi)) for r in fair.itertuples()]
+rows = [dict(n=nm[r.scenario], mi=float(r.miles), g=float(r.gap_hn), pm=float(r.per_mi)) for r in fair.itertuples() if "Cicero" not in r.scenario]
 rs = json.load(open(RESULTS / "restored_service.json"))
 css = """.xt{max-width:44rem;margin:1.5rem auto;padding:0 1rem}.xt-ctl{display:flex;gap:.4rem;margin-bottom:.6rem;align-items:center;flex-wrap:wrap}
 .xt-ctl span{color:var(--muted);font-size:.85rem;margin-right:.3rem}.xt-ctl button{font:inherit;font-size:.85rem;background:none;color:var(--ink);border:1px solid var(--axis);border-radius:999px;padding:.1rem .75rem;cursor:pointer}

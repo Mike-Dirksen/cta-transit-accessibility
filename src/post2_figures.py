@@ -73,7 +73,6 @@ for th, t in T.items():
     choro(ax, v, t["reds"], q5(v), t); lines.plot(ax=ax, color=t["muted"], lw=.8, alpha=.8)
     for k, c, ls, lb in [("Search: Kedzie-Homan -> State -> Cottage Grove -> South Chicago", t["blue"], "-", "West Side–South Side crosstown"),
                          ("Search: Ashland/63rd -> 63rd -> Pulaski -> Lawrence", t["warm"], "-", "63rd–Pulaski loop"),
-                         ("Green to O'Hare loop: 63rd + Cicero to Jefferson Park", t["warm"], (0, (1, 1.5)), "63rd–Cicero loop"),
                          ("Red Line Extension (95th to 130th)", t["ink"], "-", "Red Line Extension"),
                          ("Silver Line (Gearhart, approx.)", t["muted"], (0, (4, 2)), "Silver Line (approx.)")]:
         xy = np.array(L[k]); ax.plot(xy[:, 0], xy[:, 1], color=c, ls=ls, lw=2.6, label=lb, zorder=5, solid_capstyle="round")
@@ -87,8 +86,8 @@ for th, t in T.items():
     nm = {"Full ring (crosstown + Pulaski loop)": "Crosstown + Pulaski loop", "West Side-South Side crosstown (search best)": "Crosstown",
           "Loop: 63rd + Pulaski to Lawrence": "Pulaski loop", "Loop: 63rd + Cicero to Jefferson Park": "Cicero loop",
           "South Lakefront only (no West Side leg)": "Lakefront only", "Red Line Extension": "Red Line Extension", "Silver Line (Gearhart)": "Silver Line"}
-    offs = {"Pulaski loop": (6, 4), "Cicero loop": (6, -9), "Lakefront only": (6, -4), "Red Line Extension": (6, 3)}
-    for _, rr in fair.iterrows():
+    offs = {"Pulaski loop": (6, 2), "Lakefront only": (6, -4), "Red Line Extension": (6, 3)}
+    for _, rr in fair[~fair.scenario.str.contains("Cicero")].iterrows():
         lab = nm[rr.scenario]; ax.scatter(rr.miles, rr.gap_hn, s=42, color=t["accent"] if "rosstown" in lab else t["blue"], edgecolor=t["bg"], lw=1.2, zorder=3)
         dx, dy = offs.get(lab, (6, 2)); ax.annotate(lab, (rr.miles, rr.gap_hn), xytext=(dx, dy), textcoords="offset points", fontsize=8, color=t["ink"])
     ax.set_xlim(0, 42); ax.set_ylim(0, 3.6); ax.set_xlabel("Miles of new line"); ax.set_ylabel("Cut in the high-need access gap (%)"); save(f, "f6-scenarios", th)
@@ -98,15 +97,15 @@ for th, t in T.items():
     for k in ring.values(): xy = np.array(k); ax.plot(xy[:, 0], xy[:, 1], color=t["accent"], lw=2.4, zorder=5)
     key(ax, ramp, ["under 1%", "1–3%", "3–6%", "6–10%", "10% or more"], "Gain in job access", t); save(f, "f7-ring-gains", th)
     # 8 robustness
-    order = ["Crosstown", "Red Line Extension", "Pulaski loop", "Cicero loop", "Silver Line"]
+    order = ["Crosstown", "Red Line Extension", "Pulaski loop", "Silver Line"]
     vmap = [("baseline (30-min half-life, reliability on)", "Baseline", "o", t["ink"]), ("20-min half-life", "20-min half-life", "v", t["blue"]),
             ("45-min half-life", "45-min half-life", "^", t["warm"]), ("scheduled service (no reliability adjustment)", "Scheduled service", "s", t["muted"])]
-    f, ax = fig(t, 6.4, 3.4); frame(ax, t); ax.grid(axis="y", visible=False)
+    f, ax = fig(t, 6.4, 3.0); frame(ax, t); ax.grid(axis="y", visible=False)
     for i, (vn, lb, mk, c) in enumerate(vmap):
         sub = rob[rob.variant == vn].set_index("scenario").loc[order]
         ax.scatter(sub.per_mi, np.arange(len(order)) + (i - 1.5) * .14, marker=mk, color=c, s=34, label=lb, zorder=3, edgecolor=t["bg"], lw=.8)
     ax.set_yticks(range(len(order))); ax.set_yticklabels(order); ax.tick_params(axis="y", colors=t["ink"]); ax.invert_yaxis()
-    ax.set_xlabel("Cut in the high-need gap per mile (%)"); lg = ax.legend(frameon=False, fontsize=8, loc="lower right"); [x.set_color(t["ink"]) for x in lg.get_texts()]
+    ax.set_xlabel("Cut in the high-need gap per mile (%)"); lg = ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=4, handletextpad=.3, columnspacing=1.2); [x.set_color(t["ink"]) for x in lg.get_texts()]
     save(f, "f8-robustness", th)
     # 9 job-access curves: what buses add
     f, ax = fig(t, 6.4, 3.8); frame(ax, t)
