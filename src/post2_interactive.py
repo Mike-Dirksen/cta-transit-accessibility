@@ -100,14 +100,15 @@ data = dict(w=W, h=round(H, 1), areas=[dict(d=path(g.geometry[i]), c=int(cls[i])
             pts=[P(x, y) for x, y in pts], steps=steps)
 css = """.gs{max-width:40rem;margin:1.5rem auto;padding:0 1rem}.gs-wrap{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem;align-items:start}
 .gs svg{width:100%;height:auto;display:block}.gs path.ca{stroke:var(--bg);stroke-width:.5}.gs path.cta{fill:none;stroke:var(--muted);stroke-width:.8;opacity:.8}
-.gs path.route{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.gs path.new{stroke:var(--accent)}
+.gs path.route,.gs path.casing{fill:none;stroke-linecap:round;stroke-linejoin:round}.gs path.casing{stroke:var(--bg);stroke-width:6}.gs path.route{stroke:var(--blue);stroke-width:3}.gs path.new{stroke:var(--warm);stroke-width:3.4}
+.gs-key{display:flex;gap:.9rem;font-size:.78rem;color:var(--muted);margin:.4rem 0 .2rem}.gs-key i{display:inline-block;width:1.4rem;height:.22rem;border-radius:2px;vertical-align:middle;margin-right:.35rem}
 .gs circle{fill:var(--bg);stroke:var(--blue);stroke-width:1.2}.gs-side{font-size:.9rem}.gs-side strong{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
 .gs-side .muted{color:var(--muted);font-size:.82rem}.gs-ctl{display:flex;gap:.5rem;align-items:center;margin:.6rem 0}.gs-ctl input{flex:1;accent-color:var(--accent)}
 .gs button{font:inherit;font-size:.85rem;background:none;color:var(--ink);border:1px solid var(--axis);border-radius:.3rem;padding:.1rem .6rem;cursor:pointer}
 .gs-spark{width:100%;height:auto;margin-top:.6rem}.gs-spark .ax{stroke:var(--axis)}.gs-spark path{fill:none;stroke:var(--accent);stroke-width:2}.gs-spark circle{fill:var(--accent);stroke:none}
 @media (max-width:560px){.gs-wrap{grid-template-columns:1fr}}"""
 body = """<figure class="gs" id="search-steps"><div class="gs-wrap"><svg role="img" aria-label="Map of Chicago showing the corridor grown by the search, two grid miles per step"></svg>
-<div class="gs-side" aria-live="polite"><div class="muted">Step</div><strong id="gs-step"></strong><div class="muted">Line length</div><strong id="gs-mi"></strong>
+<div class="gs-side" aria-live="polite"><div class="gs-key"><span><i style="background:var(--blue)"></i>Line so far</span><span><i style="background:var(--warm)"></i>Latest step</span></div><div class="muted">Step</div><strong id="gs-step"></strong><div class="muted">Line length</div><strong id="gs-mi"></strong>
 <div class="muted">Cut in the high-need gap</div><strong id="gs-gap"></strong><svg class="gs-spark" viewBox="0 0 200 70" aria-hidden="true"></svg>
 <div class="muted">Search model: one-mile grid, CTA schedule. The final corridor is re-scored on the full model (1.83%).</div></div></div>
 <div class="gs-ctl"><button type="button" id="gs-play">Play</button><input id="gs-s" type="range" min="1" max="9" step="1" value="1" aria-label="Search step"></div></figure>"""
@@ -115,10 +116,10 @@ js = ("(function(){const D=" + json.dumps(data) + ";" + """
 const root=document.getElementById('search-steps'),svg=root.querySelector('svg'),sp=root.querySelector('.gs-spark'),s=root.querySelector('#gs-s'),NS='http://www.w3.org/2000/svg';
 svg.setAttribute('viewBox','0 0 '+D.w+' '+D.h);const mk=(p,n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 D.areas.forEach(a=>mk(svg,'path',{d:a.d,class:'ca',style:'fill:var(--g'+a.c+')'}));mk(svg,'path',{d:D.cta,class:'cta'});
-const route=mk(svg,'path',{class:'route'}),fresh=mk(svg,'path',{class:'route new'}),dots=mk(svg,'g',{});
+const casing=mk(svg,'path',{class:'casing'}),route=mk(svg,'path',{class:'route'}),fresh=mk(svg,'path',{class:'route new'}),dots=mk(svg,'g',{});
 const seg=(a,b)=>'M'+D.pts.slice(a,b+1).map(p=>p.join(',')).join('L');
 const maxg=Math.max(...D.steps.map(x=>x.gap)),SX=i=>10+180*i/8,SY=g=>60-50*g/maxg;
-function draw(){const k=+s.value,n=2*k;route.setAttribute('d',seg(0,n-2));fresh.setAttribute('d',seg(n-2,n));dots.innerHTML='';
+function draw(){const k=+s.value,n=2*k;casing.setAttribute('d',seg(0,n));route.setAttribute('d',seg(0,n-2));fresh.setAttribute('d',seg(n-2,n));dots.innerHTML='';
  D.pts.slice(0,n+1).forEach(p=>mk(dots,'circle',{cx:p[0],cy:p[1],r:2.2}));const st=D.steps[k-1];
  root.querySelector('#gs-step').textContent=k+' of 9';root.querySelector('#gs-mi').textContent=st.miles.toFixed(1)+' mi';root.querySelector('#gs-gap').textContent=st.gap.toFixed(2)+'%';
  sp.innerHTML='';mk(sp,'line',{class:'ax',x1:10,x2:190,y1:60,y2:60});mk(sp,'path',{d:'M'+D.steps.slice(0,k).map((x,i)=>SX(i)+','+SY(x.gap)).join('L')});mk(sp,'circle',{cx:SX(k-1),cy:SY(st.gap),r:3})}
